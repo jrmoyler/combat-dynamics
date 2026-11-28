@@ -8,11 +8,17 @@ import { LabView } from './render/LabView.js';
 import { FxDirector } from './fx/FxDirector.js';
 import { Foley } from './audio/Foley.js';
 import { buildUI } from './ui/ui.js';
+import { GameView } from './game/GameView.js';
+import { Input } from './game/Input.js';
+import { Hud } from './game/Hud.js';
 
 /**
- * Combat Dynamics Lab — entry point.
- * Bridge: window.combatLab (list, play, replay, gauntlet, spar, clear, settings, stats, resources).
- * URL: ?fx=<recipe id>&hud=0&auto=1 (auto runs the gauntlet).
+ * Combat Dynamics — entry point. Two modes share one renderer, arena, FX
+ * director and audio:
+ *  - Arena (default): the playable fight (src/game, src/core/game).
+ *  - Lab (?mode=lab, or any ?fx=…): the 72-recipe presentation lab.
+ * Bridges: window.combatLab (lab), window.combatArena (arena).
+ * URL: ?fx=<recipe id>&hud=0&auto=1 (lab); ?mode=arena&wave=N (arena).
  */
 const params = new URLSearchParams(location.search);
 const canvas = document.getElementById('stage');
@@ -33,13 +39,60 @@ async function boot() {
   fx.view = lab;
   const ui = buildUI({ lab, fx, cam, audio, R });
   window.combatLab = ui.bridge;
-  window.__debug = { R, fx, lab, arena, cam };
 
-  const first = params.get('fx') ?? 'fx:contact-impact/steel-clash';
-  ui.select(first, { play: true });
-  if (params.get('hud') === '0') document.body.classList.add('hud-off');
-  if (params.get('auto') === '1') ui.bridge.gauntlet();
-  cam.frame(lab.scenario?.frame ?? 'duel', { snap: true });
+  const input = new Input(canvas, cam);
+  let game = null;
+  const hud = new Hud(document.getElementById('arenaHud'), { onExit: () => setMode('lab') });
+  game = new GameView({ scene: R.scene, fx, cam, arena, audio, input, hud, renderer: R.renderer });
+  input.onLockChange = (locked) => { if (!locked) hud.pointerLost(); };
+  document.addEventListener('pointerlockchange', () => input.onLockChange?.(document.pointerLockElement === canvas));
+  window.__debug = { R, fx, lab, arena, cam, game };
+
+  let mode = null;
+  function setMode(next) {
+    if (next === mode) return;
+    mode = next;
+    document.body.classList.toggle('mode-arena', next === 'arena');
+    if (next === 'arena') {
+      for (const v of lab.fighters.values()) v.group.visible = false;
+      for (const v of lab.props.values()) v.group && (v.group.visible = false);
+      lab.regions.clear();
+      audio.unlock(); audio.enabled = true;
+      game.start({ wave: Math.max(0, (+params.get('wave') || 1) - 1) });
+    } else {
+      game.stop();
+      hud.unbind();
+      fx.clear();
+      fx.view = lab;
+      cam.frame('duel', { snap: true });
+      ui.select(ui.bridge.current ?? 'fx:contact-impact/steel-clash', { play: true });
+    }
+  }
+  document.getElementById('toArena').onclick = () => setMode('arena');
+
+  window.combatArena = {
+    start: (wave = 1) => { setMode('arena'); game.start({ wave: wave - 1 }); hud.screen(null); game.paused = false; },
+    lab: () => setMode('lab'),
+    get game() { return game.game; },
+    hud: () => game.game?.hud(),
+    cues: () => [...game.cueLog],
+    resources: () => fx.resources(),
+    /** Drive the arena without a mouse: feed one input frame per tick for `ticks` ticks. */
+    drive(frame, ticks = 1) { for (let i = 0; i < ticks; i++) { game.game.step(frame); for (const c of game.game.host.presentation.drain()) fx.play(c); for (const ev of game.game.drainEvents()) game._event(ev); } },
+    unpause: () => { hud.screen(null); game.paused = false; },
+    /** Hold scripted input on every live tick (`null` clears); `once` adds edges to the next tick only. */
+    hold: (frame, once = null) => { input.inject = frame; input.injectOnce = once; }
+  };
+
+  const wantLab = params.get('mode') === 'lab' || params.has('fx') || params.get('auto') === '1';
+  if (wantLab) {
+    const first = params.get('fx') ?? 'fx:contact-impact/steel-clash';
+    setMode('lab');
+    ui.select(first, { play: true });
+    if (params.get('hud') === '0') document.body.classList.add('hud-off');
+    if (params.get('auto') === '1') ui.bridge.gauntlet();
+    cam.frame(lab.scenario?.frame ?? 'duel', { snap: true });
+  } else setMode('arena');
 
   const clock = new THREE.Timer();
   let t = 0, frames = 0, fpsT = 0, fps = 0;
@@ -47,14 +100,14 @@ async function boot() {
     clock.update(); const dt = Math.min(0.1, clock.getDelta());
     t += dt; frames++; fpsT += dt;
     if (fpsT > 0.5) { fps = frames / fpsT; frames = 0; fpsT = 0; }
-    lab.update(dt);
-    lab.host.listener = R.camera.position.toArray();
+    if (mode === 'arena') game.update(dt);
+    else { lab.update(dt); lab.host.listener = R.camera.position.toArray(); }
     fx.update(dt);
     cam.update(dt);
     arena.update(t);
     audio.setListener(R.camera);
     R.render(t);
-    ui.tick(dt, fps);
+    if (mode !== 'arena') ui.tick(dt, fps);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -64,5 +117,5 @@ async function boot() {
 
 boot().catch((e) => {
   console.error(e);
-  msg(`Could not start the lab: ${e.message}`);
+  msg(`Could not start: ${e.message}`);
 });

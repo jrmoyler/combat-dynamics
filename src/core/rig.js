@@ -48,6 +48,8 @@ export function localWeaponPose(f, tick) {
     const u = clamp((tick - f.action.startTick) / m.total);
     return { hand: sampleKeys(m.hand, u), blade: norm(sampleKeys(m.blade, u)), lunge: sampleKeys(m.lunge, u)[0], twist: sampleKeys(m.twist, u)[0], u, move: m };
   }
+  // A raised firearm: the arena host writes the aimed hand and barrel axis (local space) every tick.
+  if (f.aim) return { hand: [...f.aim.hand], blade: norm(f.aim.dir), lunge: 0, twist: f.aim.twist ?? 0, u: 0, move: null };
   const g = f.guard ? (f.offhand === 'shield' && f.guard.kind === 'shield' ? GUARDS.idle : GUARDS.sword) : GUARDS.idle;
   return { hand: [...g.hand], blade: norm(g.blade), lunge: 0, twist: 0, u: 0, move: null };
 }

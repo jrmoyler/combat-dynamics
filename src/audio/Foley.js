@@ -342,6 +342,41 @@ export class Foley {
         if (!(d = v({ reverb: 0.3, life: 1.2 }))) return;
         this._grains(d, { count: 24, spread: 0.6, freq: [200, 8000], gain: 0.18, len: 0.03, q: 8 });
         break;
+      // arena firearms (layered synthesis, original)
+      case 'gun-breaker':
+        if (!(d = v({ reverb: 0.5, life: 1.6 }))) return;
+        this._thump(d, { f0: 140, f1: 38, dur: 0.22, gain: 1 });
+        this._noise(d, { dur: 0.16, type: 'lowpass', freq: 5200, freqEnd: 300, gain: 0.85, attack: 0.001, curve: 3 });
+        this._noise(d, { t: 0.01, dur: 0.35, type: 'bandpass', freq: 900, freqEnd: 200, q: 0.8, gain: 0.3, pink: true });
+        this._grains(d, { t: 0.3, count: 3, spread: 0.12, freq: [2500, 6000], gain: 0.06, len: 0.01 });
+        break;
+      case 'gun-lancet':
+        if (!(d = v({ reverb: 0.3, life: 0.8 }))) return;
+        this._thump(d, { f0: 240, f1: 90, dur: 0.06, gain: 0.5 });
+        this._noise(d, { dur: 0.06, type: 'bandpass', freq: 3200, freqEnd: 1200, q: 1.4, gain: 0.45, attack: 0.001, curve: 3 });
+        this._chirps(d, { count: 1, spread: 0.01, f0: 1800, f1: 600, gain: 0.05 });
+        break;
+      case 'gun-arc':
+        if (!(d = v({ reverb: 0.3, life: 0.8 }))) return;
+        this._grains(d, { count: 10, spread: 0.08, freq: [1500, 9000], gain: 0.12, len: 0.012, q: 6 });
+        this._chirps(d, { count: 2, spread: 0.04, f0: 900, f1: 2400, gain: 0.05 });
+        break;
+      case 'gun-havoc':
+        if (!(d = v({ reverb: 0.6, life: 2 }))) return;
+        this._thump(d, { f0: 90, f1: 30, dur: 0.4, gain: 0.9 });
+        this._noise(d, { dur: 0.6, type: 'lowpass', freq: 1800, freqEnd: 200, gain: 0.6, attack: 0.004, curve: 2, pink: true });
+        this._swell(d, { t: 0.02, dur: 0.3, freq: 3000, freqEnd: 600, gain: 0.08, q: 1 });
+        break;
+      case 'reload':
+        if (!(d = v({ reverb: 0.15, life: 1.4 }))) return;
+        this._modal(d, { freqs: [1800, 3400, 5200], decays: [0.06, 0.04, 0.03], gain: 0.08 });
+        this._modal(d, { t: 0.45, freqs: [1400, 2900, 4700], decays: [0.08, 0.05, 0.04], gain: 0.1 });
+        this._noise(d, { t: 0.46, dur: 0.05, freq: 2400, q: 2, gain: 0.15 });
+        break;
+      case 'empty':
+        if (!(d = v({ reverb: 0.1, life: 0.5 }))) return;
+        this._modal(d, { freqs: [2600, 5100], decays: [0.03, 0.02], gain: 0.07 });
+        break;
       default: break;
     }
   }
