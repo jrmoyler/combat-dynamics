@@ -49,7 +49,7 @@ export default {
       const pts = Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2; return [f[0] + Math.cos(a) * 0.7, 0.9 + Math.sin(i * 1.7) * 0.15, f[2] + Math.sin(a) * 0.7]; });
       fx.shards({ kind: 'glow', count: 18, positions: pts, dir: norm(c.dir), spread: 0.9, speed: [1.5, 4], size: [0.02, 0.04], life: [0.6, 1.0], color: [3, 1.5, 0.5], spin: 20 });
       ringAt(fx, [f[0], 0.9, f[2]], { color: [3.2, 1.6, 0.5], radius: 0.8, dur: 0.18, width: 0.15, noise: 0.9 });
-      fx.radial(p, 0.6);
+      fx.radial(p, 0.35);
       fx.flash([1, 0.55, 0.3], 0.18, 8);
       fx.light(p, [1, 0.55, 0.25], 30, 0.3, 6);
       fx.sound('guard-crush', { pos: p, energy: 1.3 });

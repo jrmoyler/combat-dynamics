@@ -80,5 +80,5 @@ export class PropView {
 
   break() { this.group.visible = false; }
   setChar(k, t) { if (this.charU) { this.charU.value = k; this.charT.value = t; } }
-  dispose() { this.scene.remove(this.group); this.group.traverse((o) => { o.geometry?.dispose?.(); }); }
+  dispose() { this.scene.remove(this.group); this.group.traverse((o) => { o.geometry?.dispose?.(); o.material?.dispose?.(); }); }
 }

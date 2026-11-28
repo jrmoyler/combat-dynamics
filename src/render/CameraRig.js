@@ -13,7 +13,7 @@ export class CameraRig {
     this.camera = camera;
     this.target = new THREE.Vector3(0, 1.05, 0.2);
     this.goalTarget = this.target.clone();
-    this.yaw = -0.95; this.pitch = 0.2; this.dist = 4.6;
+    this.yaw = -0.95; this.pitch = 0.2; this.dist = 6.0;
     this.goal = { yaw: this.yaw, pitch: this.pitch, dist: this.dist };
     this.fovBase = 40; this.fovPunch = 0;
     this.shakes = [];
@@ -39,14 +39,14 @@ export class CameraRig {
 
   /** Framing presets keyed by the scenario's `frame`. */
   frame(name, { snap = false } = {}) {
-    let t = [0, 1.05, 0.15], yaw = -0.95, pitch = 0.2, dist = 4.6;
-    if (name === 'range') { t = [0, 1.0, 0.2]; yaw = -1.5; pitch = 0.13; dist = 7.8; }
-    else if (name === 'formation') { t = [0, 0.3, 0.4]; yaw = -0.55; pitch = 0.62; dist = 8.2; }
-    else if (name === 'field') { t = [0, 0.5, 1.0]; yaw = -0.8; pitch = 0.38; dist = 7.2; }
+    let t = [0, 1.0, 0.15], yaw = -0.95, pitch = 0.2, dist = 6.0;
+    if (name === 'range') { t = [0, 1.0, 0.2]; yaw = -1.5; pitch = 0.14; dist = 9.2; }
+    else if (name === 'formation') { t = [0, 0.3, 0.4]; yaw = -0.55; pitch = 0.62; dist = 9.4; }
+    else if (name === 'field') { t = [0, 0.5, 1.0]; yaw = -0.8; pitch = 0.38; dist = 8.4; }
     else if (name?.startsWith('bay:')) {
       const c = bayCenter(name.slice(4), 6.8);
       const a = Math.atan2(c[0], c[2]);
-      t = [c[0], 0.7, c[2]]; yaw = a + Math.PI * 0.5 + 0.35; pitch = 0.32; dist = 5.2;
+      t = [c[0], 0.7, c[2]]; yaw = a + Math.PI * 0.5 + 0.35; pitch = 0.32; dist = 6.2;
     }
     this.goalTarget.set(...t);
     this.goal = { yaw, pitch, dist };
@@ -89,7 +89,9 @@ export class CameraRig {
     this.pitch += (this.goal.pitch - this.pitch) * k;
     this.dist += (dist - this.dist) * k;
     const cp = Math.cos(this.pitch);
-    const pos = new THREE.Vector3(Math.sin(this.yaw) * cp, Math.sin(this.pitch), Math.cos(this.yaw) * cp).multiplyScalar(this.dist).add(this.target);
+    // portrait screens see less width: back the camera off so the same action stays framed
+    const fit = Math.pow(Math.max(1, 1.3 / this.camera.aspect), 0.85);
+    const pos = new THREE.Vector3(Math.sin(this.yaw) * cp, Math.sin(this.pitch), Math.cos(this.yaw) * cp).multiplyScalar(this.dist * fit).add(this.target);
     // kick spring (critically damped)
     const w0 = 22;
     this.kickV.addScaledVector(this.kick, -w0 * w0 * dt).multiplyScalar(Math.exp(-2 * w0 * dt * 0.5));

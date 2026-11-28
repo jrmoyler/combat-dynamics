@@ -94,13 +94,13 @@ body.left-collapsed .toggle-left, body.right-collapsed .toggle-right { display: 
 body.hud-off .panel, body.hud-off .dock, body.hud-off .brand, body.hud-off .toggle-left, body.hud-off .toggle-right { display: none !important; }
 
 @media (max-width: 900px) {
-  .panel { top: auto; bottom: 120px; height: 46vh; width: auto; left: 8px !important; right: 8px !important; }
+  .panel { top: auto; bottom: 132px; height: 46vh; width: auto; left: 8px !important; right: 8px !important; }
   .panel.right { display: none; }
   body.show-inspector .panel.right { display: flex; }
   body.show-inspector .panel.left { display: none; }
   .brand { top: 8px; } .brand p { display: none; }
   .dock { left: 8px; right: 8px; bottom: 8px; gap: 6px; }
   .dock .spar { display: none; }
-  .toggle-left, .toggle-right { top: auto; bottom: 120px; display: block; }
+  .toggle-left, .toggle-right { top: 44px; display: block; min-height: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .panel { transition: none; } }

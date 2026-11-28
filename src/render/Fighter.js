@@ -115,18 +115,25 @@ export class Fighter {
     this.fingerDir = V(0, -1, 0);
   }
 
+  /** Weapons are built once per fighter and swapped by visibility (no per-swap GPU uploads). */
+  _arm(key) {
+    this._armory ??= new Map();
+    if (!this._armory.has(key)) { const w = buildWeapon(key); w.visible = false; this.scene.add(w); this._armory.set(key, w); }
+    return this._armory.get(key);
+  }
+
   setWeapon(key) {
     if (this.weaponKey === key) return;
-    if (this.weapon) { this.scene.remove(this.weapon); this.weapon.userData.dispose?.(); }
+    if (this.weapon) this.weapon.visible = false;
     this.weaponKey = key;
-    this.weapon = buildWeapon(key);
-    this.scene.add(this.weapon);
+    this.weapon = this._arm(key);
+    this.weapon.visible = true;
   }
 
   setShield(on) {
     if (!!this.shield === on) return;
-    if (on) { this.shield = buildWeapon('shield'); this.scene.add(this.shield); }
-    else { this.scene.remove(this.shield); this.shield = null; }
+    if (on) { this.shield = this._arm('shield'); this.shield.visible = true; }
+    else { this.shield.visible = false; this.shield = null; }
   }
 
   hitFlash(amount = 1) { this.flash = Math.max(this.flash, amount); }
@@ -260,8 +267,11 @@ export class Fighter {
 
   dispose() {
     this.scene.remove(this.group);
-    if (this.weapon) this.scene.remove(this.weapon);
-    if (this.shield) this.scene.remove(this.shield);
+    for (const w of this._armory?.values() ?? []) {
+      this.scene.remove(w);
+      w.traverse((o) => { o.geometry?.dispose?.(); if (o.material && !o.material.isShaderMaterial) o.material.dispose?.(); });
+    }
+    this._armory?.clear();
   }
 }
 

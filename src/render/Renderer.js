@@ -54,10 +54,10 @@ const GradeShader = {
       vec3 col = vec3(0.0);
       if (uRadial.z > 0.001) {
         vec2 dir = uv - uRadial.xy; float tot = 0.0;
-        for (int i = 0; i < 10; i++) { float t = float(i) / 9.0; float wgt = 1.0 - t * 0.6; col += texture2D(tDiffuse, uv - dir * t * uRadial.z * 0.12).rgb * wgt; tot += wgt; }
+        for (int i = 0; i < 10; i++) { float t = float(i) / 9.0 - 0.5; float wgt = 1.0 - abs(t); col += texture2D(tDiffuse, uv - dir * t * uRadial.z * 0.05).rgb * wgt; tot += wgt; }
         col /= tot;
       } else col = texture2D(tDiffuse, uv).rgb;
-      float ch = uChroma + ring * 0.004;
+      float ch = uChroma + ring * 0.0015;
       if (ch > 0.0001) {
         vec2 cd = (uv - 0.5) * ch;
         col.r = mix(col.r, texture2D(tDiffuse, uv + cd).r, 0.85);
@@ -70,7 +70,7 @@ const GradeShader = {
       vec2 v = vUv - 0.5; float vig = smoothstep(0.85, 0.2, length(v * vec2(uAspect * 0.8, 1.0)));
       col *= mix(1.0, vig, uVignette);
       // danger rim for telegraphs: a warm edge glow, never a full-screen tint
-      float edge = smoothstep(0.32, 0.5, max(abs(v.x), abs(v.y)));
+      float edge = smoothstep(0.4, 0.5, max(abs(v.x), abs(v.y)));
       col += vec3(1.0, 0.25, 0.08) * edge * uDanger * 0.35;
       float bars = step(0.5 - uLetterbox * 0.11, abs(v.y));
       col *= 1.0 - bars;

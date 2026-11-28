@@ -72,7 +72,7 @@ export class FxDirector {
     g.push({ pos: new THREE.Vector3(...pos), strength, speed, width, life, t: 0 });
   }
 
-  chroma(a) { this.grade.chroma = Math.max(this.grade.chroma, a * this.settings.flash); }
+  chroma(a) { this.grade.chroma = Math.max(this.grade.chroma, a * 0.5 * this.settings.flash); }
   radial(pos, a) { if (!this.settings.reducedMotion) this.grade.radial = { p: pos, a: Math.max(this.grade.radial.a, a) }; }
   desat(goal) { this.grade.desatGoal = goal; }
   letterbox(goal) { this.grade.letterGoal = goal; }
