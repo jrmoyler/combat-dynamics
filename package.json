@@ -1,0 +1,21 @@
+{
+  "name": "combat-dynamics-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Combat Dynamics Lab: hit-to-effect presentation engine for the Collective libraries (Ability Matrix UCSM, Biome Triad surface state).",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.mjs",
+    "manifest": "node tools/make-manifest.mjs",
+    "progress": "node tools/progress.mjs"
+  },
+  "dependencies": {
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "vite": "8.1.5"
+  }
+}

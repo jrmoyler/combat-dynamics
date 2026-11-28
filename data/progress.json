@@ -1,0 +1,654 @@
+{
+ "schema": "combat-dynamics/progress@1",
+ "generated": "2026-11-28T07:46:46.159Z",
+ "rows": [
+  {
+   "id": "fx:contact-impact/steel-clash",
+   "family": "contact-impact",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 6
+  },
+  {
+   "id": "fx:contact-impact/pierce-metal",
+   "family": "contact-impact",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 5
+  },
+  {
+   "id": "fx:contact-impact/blunt-stone",
+   "family": "contact-impact",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 15
+  },
+  {
+   "id": "fx:contact-impact/wood-splinter",
+   "family": "contact-impact",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 3
+  },
+  {
+   "id": "fx:contact-impact/flesh-impact",
+   "family": "contact-impact",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 4
+  },
+  {
+   "id": "fx:contact-impact/shield-rebound",
+   "family": "contact-impact",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 6
+  },
+  {
+   "id": "fx:weapon-trails/blade-sweep",
+   "family": "weapon-trails",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 1
+  },
+  {
+   "id": "fx:weapon-trails/greatblade-arc",
+   "family": "weapon-trails",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:weapon-trails/dagger-streak",
+   "family": "weapon-trails",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 1
+  },
+  {
+   "id": "fx:weapon-trails/polearm-thrust",
+   "family": "weapon-trails",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 1
+  },
+  {
+   "id": "fx:weapon-trails/whip-ribbon",
+   "family": "weapon-trails",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 3
+  },
+  {
+   "id": "fx:weapon-trails/kinetic-trail",
+   "family": "weapon-trails",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 1
+  },
+  {
+   "id": "fx:projectiles/bolt-flight",
+   "family": "projectiles",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 4
+  },
+  {
+   "id": "fx:projectiles/beam",
+   "family": "projectiles",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 16
+  },
+  {
+   "id": "fx:projectiles/missile",
+   "family": "projectiles",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 4
+  },
+  {
+   "id": "fx:projectiles/fragment",
+   "family": "projectiles",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 18
+  },
+  {
+   "id": "fx:projectiles/ricochet",
+   "family": "projectiles",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 9
+  },
+  {
+   "id": "fx:projectiles/ground-penetration",
+   "family": "projectiles",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 12
+  },
+  {
+   "id": "fx:blocks-counters/parry-perfect",
+   "family": "blocks-counters",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:blocks-counters/parry-partial",
+   "family": "blocks-counters",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 6
+  },
+  {
+   "id": "fx:blocks-counters/guard-crush",
+   "family": "blocks-counters",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 18
+  },
+  {
+   "id": "fx:blocks-counters/shield-ripple",
+   "family": "blocks-counters",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 6
+  },
+  {
+   "id": "fx:blocks-counters/deflection",
+   "family": "blocks-counters",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 5
+  },
+  {
+   "id": "fx:blocks-counters/counter-window",
+   "family": "blocks-counters",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:destruction/stone-fracture",
+   "family": "destruction",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 16
+  },
+  {
+   "id": "fx:destruction/crystal-shatter",
+   "family": "destruction",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 4
+  },
+  {
+   "id": "fx:destruction/charred-wood",
+   "family": "destruction",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 7
+  },
+  {
+   "id": "fx:destruction/armor-break",
+   "family": "destruction",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 6
+  },
+  {
+   "id": "fx:destruction/structural-debris",
+   "family": "destruction",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 16
+  },
+  {
+   "id": "fx:destruction/scorch-decal",
+   "family": "destruction",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 2
+  },
+  {
+   "id": "fx:character-reactions/light-stagger",
+   "family": "character-reactions",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 4
+  },
+  {
+   "id": "fx:character-reactions/heavy-stagger",
+   "family": "character-reactions",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 16
+  },
+  {
+   "id": "fx:character-reactions/knockback",
+   "family": "character-reactions",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 8
+  },
+  {
+   "id": "fx:character-reactions/knockdown",
+   "family": "character-reactions",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:character-reactions/air-juggle",
+   "family": "character-reactions",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 11
+  },
+  {
+   "id": "fx:character-reactions/recovery",
+   "family": "character-reactions",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 19
+  },
+  {
+   "id": "fx:transformation/stance-start",
+   "family": "transformation",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 2
+  },
+  {
+   "id": "fx:transformation/stance-loop",
+   "family": "transformation",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 2
+  },
+  {
+   "id": "fx:transformation/stance-end",
+   "family": "transformation",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 3
+  },
+  {
+   "id": "fx:transformation/armor-materialize",
+   "family": "transformation",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 1
+  },
+  {
+   "id": "fx:transformation/weapon-summon",
+   "family": "transformation",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 1
+  },
+  {
+   "id": "fx:transformation/instability",
+   "family": "transformation",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 4
+  },
+  {
+   "id": "fx:formations/anchor-spawn",
+   "family": "formations",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 7
+  },
+  {
+   "id": "fx:formations/conduit",
+   "family": "formations",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 7
+  },
+  {
+   "id": "fx:formations/triangle-field",
+   "family": "formations",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 7
+  },
+  {
+   "id": "fx:formations/trigger-cross",
+   "family": "formations",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 14
+  },
+  {
+   "id": "fx:formations/overload",
+   "family": "formations",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 14
+  },
+  {
+   "id": "fx:formations/anchor-break",
+   "family": "formations",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 5
+  },
+  {
+   "id": "fx:elemental-reactions/steam-cloud",
+   "family": "elemental-reactions",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 4
+  },
+  {
+   "id": "fx:elemental-reactions/ice-shatter",
+   "family": "elemental-reactions",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 3
+  },
+  {
+   "id": "fx:elemental-reactions/conductive-arc",
+   "family": "elemental-reactions",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 3
+  },
+  {
+   "id": "fx:elemental-reactions/burning-spread",
+   "family": "elemental-reactions",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 5
+  },
+  {
+   "id": "fx:elemental-reactions/resonance-fracture",
+   "family": "elemental-reactions",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 3
+  },
+  {
+   "id": "fx:elemental-reactions/orbital-well",
+   "family": "elemental-reactions",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 3
+  },
+  {
+   "id": "fx:terrain-contacts/footstep-snow",
+   "family": "terrain-contacts",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:terrain-contacts/water-splash",
+   "family": "terrain-contacts",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:terrain-contacts/dust-impact",
+   "family": "terrain-contacts",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:terrain-contacts/ash-scatter",
+   "family": "terrain-contacts",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:terrain-contacts/ice-footprint",
+   "family": "terrain-contacts",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:terrain-contacts/mud-imprint",
+   "family": "terrain-contacts",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:camera-cinematic/hit-stop",
+   "family": "camera-cinematic",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 16
+  },
+  {
+   "id": "fx:camera-cinematic/directional-shake",
+   "family": "camera-cinematic",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 16
+  },
+  {
+   "id": "fx:camera-cinematic/telegraph",
+   "family": "camera-cinematic",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 16
+  },
+  {
+   "id": "fx:camera-cinematic/finisher",
+   "family": "camera-cinematic",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:camera-cinematic/slow-motion",
+   "family": "camera-cinematic",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:camera-cinematic/focus-shift",
+   "family": "camera-cinematic",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:audio-feedback/blade-contact",
+   "family": "audio-feedback",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 6
+  },
+  {
+   "id": "fx:audio-feedback/heavy-recoil",
+   "family": "audio-feedback",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 16
+  },
+  {
+   "id": "fx:audio-feedback/counter-cue",
+   "family": "audio-feedback",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:audio-feedback/elemental-loop",
+   "family": "audio-feedback",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 1
+  },
+  {
+   "id": "fx:audio-feedback/terrain-response",
+   "family": "audio-feedback",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 10
+  },
+  {
+   "id": "fx:audio-feedback/spatial-impact",
+   "family": "audio-feedback",
+   "authored": true,
+   "integrated": true,
+   "tested": true,
+   "visuallyApproved": false,
+   "cuesInScenario": 4
+  }
+ ]
+}
