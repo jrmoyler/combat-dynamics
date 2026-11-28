@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Combat Dynamics Lab</title>
+  <meta name="description" content="Combat Dynamics Lab: 72 hit-to-effect recipes driven by the Ability Matrix UCSM and the Biome Triad surface layer." />
+  <meta name="theme-color" content="#0b1118" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./src/ui/lab.css" />
+</head>
+<body>
+  <canvas id="stage" aria-label="Combat Dynamics Lab arena"></canvas>
+
+  <header class="brand">
+    <h1>Combat Dynamics Lab</h1>
+    <p>Hit-to-effect presentation · UCSM authority · Biome surface state</p>
+  </header>
+
+  <aside class="panel left" id="library" aria-label="Recipe library">
+    <div class="panel-head">
+      <h2>Recipes <span id="count" class="muted"></span></h2>
+      <button class="icon" data-toggle="library" aria-label="Collapse recipe library" title="Collapse">‹</button>
+    </div>
+    <label class="search"><span class="sr">Search recipes</span><input id="search" type="search" placeholder="Search 72 recipes" autocomplete="off" /></label>
+    <nav id="families"></nav>
+  </aside>
+
+  <aside class="panel right" id="inspector" aria-label="Inspector">
+    <div class="panel-head">
+      <h2>Inspector</h2>
+      <button class="icon" data-toggle="inspector" aria-label="Collapse inspector" title="Collapse">›</button>
+    </div>
+    <section id="card" class="card" aria-live="polite"></section>
+    <section>
+      <h3>Authority chain</h3>
+      <ol id="chain" class="chain"></ol>
+    </section>
+    <section class="settings">
+      <h3>Presentation settings</h3>
+      <label>Quality
+        <select id="quality"><option value="fast">Fast</option><option value="balanced" selected>Balanced</option><option value="ultra">Ultra</option></select>
+      </label>
+      <label>Screen shake <output id="shakeOut">100%</output><input id="shake" type="range" min="0" max="1.5" step="0.05" value="1" /></label>
+      <label>Flashes <output id="flashOut">100%</output><input id="flash" type="range" min="0" max="1.5" step="0.05" value="1" /></label>
+      <label>Volume <output id="volOut">80%</output><input id="vol" type="range" min="0" max="1" step="0.05" value="0.8" /></label>
+      <label class="check"><input id="hitstop" type="checkbox" checked /> Hit stop</label>
+      <label class="check"><input id="reduced" type="checkbox" /> Reduced motion</label>
+    </section>
+    <p class="stats" id="stats"></p>
+  </aside>
+
+  <footer class="dock" aria-label="Controls">
+    <div class="group">
+      <button id="replay" class="primary" title="Replay (R)">Replay <kbd>R</kbd></button>
+      <button id="prev" title="Previous ([)">Prev <kbd>[</kbd></button>
+      <button id="next" title="Next (])">Next <kbd>]</kbd></button>
+      <button id="gauntlet" title="Play all 72 in order (G)">Gauntlet <kbd>G</kbd></button>
+      <button id="matrix" title="Progress matrix (M)">Matrix <kbd>M</kbd></button>
+    </div>
+    <div class="group">
+      <label class="inline">Imbue
+        <select id="element" title="Element carried by the blue fighter's strikes"></select>
+      </label>
+      <button id="sound" title="Sound is off until you allow it">Sound off</button>
+    </div>
+    <div class="group spar" aria-label="Free spar">
+      <span class="muted">Spar</span>
+      <button data-spar="slash" title="Slash (1)">Slash <kbd>1</kbd></button>
+      <button data-spar="heavy" title="Cleave (2)">Cleave <kbd>2</kbd></button>
+      <button data-spar="stab" title="Stab (3)">Stab <kbd>3</kbd></button>
+      <button data-spar="thrust" title="Thrust (4)">Thrust <kbd>4</kbd></button>
+      <button data-spar="lash" title="Lash (5)">Lash <kbd>5</kbd></button>
+      <button data-spar="palm" title="Palm (6)">Palm <kbd>6</kbd></button>
+      <button data-spar="guard" title="Red guard (Space)">Guard <kbd>␣</kbd></button>
+    </div>
+  </footer>
+
+  <div id="matrixOverlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="matrixTitle">
+    <div class="sheet">
+      <div class="panel-head"><h2 id="matrixTitle">Progress matrix</h2><button class="icon" id="matrixClose" aria-label="Close">×</button></div>
+      <p class="muted" id="matrixNote"></p>
+      <div class="matrix-wrap"><table id="matrixTable"></table></div>
+      <div class="row"><button id="exportApprovals">Copy approvals JSON</button></div>
+    </div>
+  </div>
+
+  <div id="loading" class="loading"><div><strong>Loading the lab</strong><span id="loadMsg">Rig, arena, environment…</span></div></div>
+  <button class="toggle-left" data-toggle="library" aria-label="Show recipes">Recipes</button>
+  <button class="toggle-right" data-toggle="inspector" aria-label="Show inspector">Inspector</button>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
