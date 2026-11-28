@@ -17,6 +17,8 @@ import { buildWeapon } from './Weapons.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const tmpQ = new THREE.Quaternion(), tmpQ2 = new THREE.Quaternion(), tmpM = new THREE.Matrix4();
 const UP = V(0, 1, 0);
+/** Where the off hand supports each arena firearm (metres along the barrel). */
+const GUN_GRIP = { breaker: 0.34, lancet: 0.36, arc: 0.26, havoc: 0.4 };
 
 function bone(root, name) {
   return root.getObjectByName(`mixamorig${name}`) ?? root.getObjectByName(`mixamorig:${name}`);
@@ -138,6 +140,14 @@ export class Fighter {
 
   hitFlash(amount = 1) { this.flash = Math.max(this.flash, amount); }
 
+  /** Arena archetype read: a plate colour and a visor glow. */
+  setTint(rgb, visor = null) {
+    for (const m of this.materials) {
+      if (/visor/i.test(m.name)) { if (visor) { m.emissive.setRGB(...visor); m.userData.baseEmissive = m.emissive.clone(); } }
+      else m.color.setRGB(...rgb);
+    }
+  }
+
   /** Pose the character from the host state at a fractional tick. */
   update(f, tick, dt, { alive = true } = {}) {
     this.group.visible = true;
@@ -146,14 +156,16 @@ export class Fighter {
     const pose = poseAt(f, tick);
     const r = pose.reaction;
     // root
-    this.group.position.set(f.root[0] + pose.offset[0], 0, f.root[2] + pose.offset[2]);
+    this.group.position.set(f.root[0] + pose.offset[0], f.root[1] ?? 0, f.root[2] + pose.offset[2]);
     this.group.rotation.y = f.yaw;
-    // base locomotion
-    const walking = !!f.walk;
-    const wIdle = this.actions.idle.getEffectiveWeight(), wWalk = this.actions.walk.getEffectiveWeight();
+    if ((f.scale ?? 1) !== this.group.scale.x) this.group.scale.setScalar(f.scale ?? 1);
+    // base locomotion: idle → walk → run by ground speed (the lab's scripted walk counts as a walk)
+    const speed = f.moveSpeed ?? (f.walk ? 1.6 : 0);
+    const wRun = THREE.MathUtils.clamp((speed - 3.2) / 2.5, 0, 1), wWalkT = THREE.MathUtils.clamp(speed / 1.4, 0, 1) * (1 - wRun);
     const k = Math.min(1, dt * 8);
-    this.actions.walk.setEffectiveWeight(wWalk + ((walking ? 1 : 0) - wWalk) * k);
-    this.actions.idle.setEffectiveWeight(wIdle + ((walking ? 0 : 1) - wIdle) * k);
+    const blend = (a, goal) => a.setEffectiveWeight(a.getEffectiveWeight() + (goal - a.getEffectiveWeight()) * k);
+    blend(this.actions.run, wRun); blend(this.actions.walk, wWalkT); blend(this.actions.idle, 1 - wRun - wWalkT);
+    this.actions.run.timeScale = THREE.MathUtils.clamp(speed / 5.5, 0.8, 1.5);
     this.mixer.update(dt);
     // knockdown pivots at the feet; a launch lifts and tumbles
     const dirW = f.reaction ? V(f.reaction.dir[0], 0, f.reaction.dir[2]) : V(0, 0, 1);
@@ -164,6 +176,20 @@ export class Fighter {
     this._down = down;
     this.body.position.set(0, r.dy, 0);
     this.body.quaternion.setFromAxisAngle(fallAxis.lengthSq() > 0 ? fallAxis : V(1, 0, 0), down * 1.42 + (f.reaction?.kind === 'air-juggle' ? Math.min(1, r.dy) * 0.9 : 0));
+    // arena traversal poses (slide, dodge, airborne): a lean and a drop on the body pivot
+    const pk = f.posture ?? null;
+    this._posture ??= { slide: 0, dodge: 0, air: 0, dir: V(0, 0, 1) };
+    const PS = this._posture, pk2 = Math.min(1, dt * 14);
+    for (const key of ['slide', 'dodge', 'air']) PS[key] += ((pk?.kind === key ? 1 : 0) - PS[key]) * pk2;
+    if (pk?.dir) PS.dir.set(pk.dir[0], 0, pk.dir[2]).applyAxisAngle(UP, -f.yaw);
+    if (PS.slide + PS.dodge + PS.air > 0.01 && down < 0.05) {
+      const axis = new THREE.Vector3().crossVectors(UP, PS.dir).normalize();
+      if (axis.lengthSq() > 0) {
+        tmpQ.setFromAxisAngle(axis, -PS.slide * 0.75 + PS.dodge * 0.55 + PS.air * 0.12);
+        this.body.quaternion.premultiply(tmpQ);
+      }
+      this.body.position.y += -PS.slide * 0.42 - PS.dodge * 0.28;
+    }
     this.group.updateMatrixWorld(true);
     const B = this.bones;
     // torso: twist with the move, lean with the hit
@@ -228,6 +254,7 @@ export class Fighter {
     let target = null;
     if (this.shield && this._shieldPos) target = this._shieldPos.clone().addScaledVector(this._shieldNormal, -0.08);
     else if (w === 'greatblade' || w === 'spear' || w === 'crossbow') target = V(...pose.hand).addScaledVector(V(...pose.dir), w === 'spear' ? -0.42 : w === 'crossbow' ? 0.28 : -0.16);
+    else if (GUN_GRIP[w] !== undefined && f.aim) target = V(...pose.hand).addScaledVector(V(...pose.dir), GUN_GRIP[w]);
     if (!target) return;
     const left = V(1, 0, 0).applyAxisAngle(UP, f.yaw);
     const pole = wp(B.lArm).addScaledVector(left, 0.35).add(V(0, -0.6, 0));
@@ -245,6 +272,8 @@ export class Fighter {
       v.sub(dir.clone().multiplyScalar(v.dot(dir)));
       if (v.lengthSq() > 1e-6) this.roll.lerp(v.normalize(), 0.6).normalize();
     }
+    // a raised firearm keeps its top up: roll from the barrel and world up
+    if (f?.aim) { const r = new THREE.Vector3().crossVectors(dir, UP); if (r.lengthSq() > 1e-6) this.roll.copy(r.normalize()); }
     const yAxis = dir.clone().normalize();
     const xAxis = this.roll.clone().sub(yAxis.clone().multiplyScalar(this.roll.dot(yAxis)));
     if (xAxis.lengthSq() < 1e-6) xAxis.set(1, 0, 0).sub(yAxis.clone().multiplyScalar(yAxis.x));

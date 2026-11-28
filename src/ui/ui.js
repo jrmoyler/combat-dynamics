@@ -97,7 +97,7 @@ export function buildUI({ lab, fx, cam, audio, R }) {
     renderCard(id);
     lastLog = -1;
     if (play) { lab.play(id); played.add(id); b?.classList.add('played'); }
-    history.replaceState(null, '', `?fx=${encodeURIComponent(id)}${document.body.classList.contains('hud-off') ? '&hud=0' : ''}`);
+    if (!document.body.classList.contains('mode-arena')) history.replaceState(null, '', `?fx=${encodeURIComponent(id)}${document.body.classList.contains('hud-off') ? '&hud=0' : ''}`);
     return true;
   }
   const replay = () => select(current, { play: true });
@@ -160,7 +160,7 @@ export function buildUI({ lab, fx, cam, audio, R }) {
 
   /* ---------- keys ---------- */
   addEventListener('keydown', (e) => {
-    if (e.target.matches('input, select, textarea')) return;
+    if (e.target.matches('input, select, textarea') || document.body.classList.contains('mode-arena')) return;
     const k = e.key.toLowerCase();
     if (k === 'r') replay();
     else if (k === '[') step(-1);

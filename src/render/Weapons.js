@@ -178,6 +178,24 @@ const BUILDERS = {
     const chev = mesh(new THREE.ShapeGeometry(ch), new THREE.MeshStandardMaterial({ color: 0xc9a24f, roughness: 0.4, metalness: 0.6 })); chev.position.z = 0.023; g.add(chev);
     return g;
   },
+  katana() {
+    const g = new THREE.Group(), W = WEAPONS.katana;
+    const blade = mesh(bladeGeometry({ y0: 0.22, y1: W.length, width: 0.017, thick: 0.0062, point: 0.09, sides: 3, taper: 0.18 }), steel());
+    blade.rotation.y = Math.PI / 2; g.add(blade);
+    const hamon = new THREE.Mesh(bladeGeometry({ y0: 0.24, y1: W.length - 0.02, width: 0.0045, thick: 0.0066, point: 0.05, sides: 3, taper: 0.2 }), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.6, 0.85, 1.0).multiplyScalar(1.6), toneMapped: true }));
+    hamon.rotation.y = Math.PI / 2; hamon.position.x = 0.008; g.add(hamon);
+    g.userData.hamon = hamon.material;
+    const tsuba = mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.008, 8), darkSteel()); tsuba.position.y = 0.205; g.add(tsuba);
+    const habaki = mesh(new RoundedBoxGeometry(0.022, 0.03, 0.012, 1, 0.003), brass()); habaki.position.y = 0.23; g.add(habaki);
+    const wrap = new THREE.MeshStandardMaterial({ color: 0x1b1d24, roughness: 0.85 });
+    g.add(mesh(gripGeometry(0.0145, 0.25, 0.075), wrap));
+    const kashira = mesh(new THREE.CylinderGeometry(0.016, 0.014, 0.022, 10), darkSteel()); kashira.position.y = -0.06; g.add(kashira);
+    return g;
+  },
+  breaker() { return gunBody({ len: 0.78, bore: 0.026, barrels: 2, stock: 0.26, accent: 0xff7a3c, drum: false }); },
+  lancet() { return gunBody({ len: 0.86, bore: 0.012, barrels: 1, stock: 0.3, accent: 0x6fd0ff, scope: true }); },
+  arc() { return gunBody({ len: 0.64, bore: 0.03, barrels: 1, stock: 0.12, accent: 0x9ab8ff, coils: true }); },
+  havoc() { return gunBody({ len: 0.95, bore: 0.055, barrels: 1, stock: 0.18, accent: 0xffb14a, drum: true }); },
   crossbow() {
     const g = new THREE.Group();
     const stock = mesh(new RoundedBoxGeometry(0.05, 0.7, 0.06, 2, 0.015), ash()); stock.position.y = 0.2; g.add(stock);
@@ -185,6 +203,30 @@ const BUILDERS = {
     return g;
   }
 };
+
+/**
+ * Arena firearms: one parametric body (barrel along +Y from the grip, like a
+ * blade, so the rig's hand/axis pose aims it). Original silhouettes.
+ */
+function gunBody({ len, bore, barrels = 1, stock = 0.25, accent = 0xffffff, scope = false, coils = false, drum = false }) {
+  const g = new THREE.Group();
+  const body = darkSteel(), trim = steel();
+  const glow = new THREE.MeshBasicMaterial({ color: new THREE.Color(accent).multiplyScalar(3) });
+  const receiver = mesh(new RoundedBoxGeometry(0.06, len * 0.42, 0.09, 2, 0.012), body); receiver.position.set(0, len * 0.16, 0.02); g.add(receiver);
+  for (let i = 0; i < barrels; i++) {
+    const b = mesh(new THREE.CylinderGeometry(bore, bore * 1.05, len * 0.62, 14), trim);
+    b.position.set((i - (barrels - 1) / 2) * bore * 2.1, len * 0.62, 0.045); g.add(b);
+  }
+  const muzzle = mesh(new THREE.CylinderGeometry(bore * barrels * 1.3, bore * barrels * 1.3, 0.03, 16), body); muzzle.position.set(0, len * 0.92, 0.045); g.add(muzzle);
+  const grip = mesh(new RoundedBoxGeometry(0.034, 0.11, 0.045, 2, 0.01), leather()); grip.position.set(0, -0.02, -0.03); grip.rotation.x = 0.35; g.add(grip);
+  const butt = mesh(new RoundedBoxGeometry(0.045, stock, 0.075, 2, 0.012), body); butt.position.set(0, -stock / 2 - 0.02, 0.03); g.add(butt);
+  const strip = mesh(new THREE.BoxGeometry(0.008, len * 0.38, 0.012), glow); strip.position.set(0.032, len * 0.18, 0.04); g.add(strip);
+  if (scope) { const sc = mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.16, 12), body); sc.position.set(0, len * 0.3, 0.1); g.add(sc); const lens = mesh(new THREE.CircleGeometry(0.016, 16), glow); lens.position.set(0, len * 0.3 + 0.081, 0.1); lens.rotation.x = -Math.PI / 2; g.add(lens); }
+  if (coils) for (let i = 0; i < 3; i++) { const c = mesh(new THREE.TorusGeometry(bore * 1.5, 0.006, 6, 18), glow); c.position.set(0, len * (0.45 + i * 0.13), 0.045); c.rotation.x = Math.PI / 2; g.add(c); }
+  if (drum) { const d = mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.07, 16), body); d.rotation.z = Math.PI / 2; d.position.set(0, len * 0.2, -0.02); g.add(d); }
+  g.userData.glow = glow;
+  return g;
+}
 
 export function buildWeapon(key) {
   const g = (BUILDERS[key] ?? BUILDERS.sword)();

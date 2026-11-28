@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Combat Dynamics Lab</title>
-  <meta name="description" content="Combat Dynamics Lab: 72 hit-to-effect recipes driven by the Ability Matrix UCSM and the Biome Triad surface layer." />
+  <title>Combat Dynamics</title>
+  <meta name="description" content="Combat Dynamics: a playable arena (blade strings, stances, guns, abilities, slowed-time cutting, tactical planning) and the 72-recipe FX lab, all on the Ability Matrix UCSM and the Biome Triad surface layer." />
   <meta name="theme-color" content="#0b1118" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./src/ui/lab.css" />
+  <link rel="stylesheet" href="./src/game/arena.css" />
 </head>
 <body>
   <canvas id="stage" aria-label="Combat Dynamics Lab arena"></canvas>
@@ -56,6 +57,7 @@
       <button id="prev" title="Previous ([)">Prev <kbd>[</kbd></button>
       <button id="next" title="Next (])">Next <kbd>]</kbd></button>
       <button id="gauntlet" title="Play all 72 in order (G)">Gauntlet <kbd>G</kbd></button>
+      <button id="toArena" class="primary" title="Play the arena">Play arena</button>
       <button id="matrix" title="Progress matrix (M)">Matrix <kbd>M</kbd></button>
     </div>
     <div class="group">
@@ -84,6 +86,8 @@
       <div class="row"><button id="exportApprovals">Copy approvals JSON</button></div>
     </div>
   </div>
+
+  <div id="arenaHud" aria-label="Arena HUD"></div>
 
   <div id="loading" class="loading"><div><strong>Loading the lab</strong><span id="loadMsg">Rig, arena, environment…</span></div></div>
   <button class="toggle-left" data-toggle="library" aria-label="Show recipes">Recipes</button>

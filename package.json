@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Combat Dynamics Lab: hit-to-effect presentation engine for the Collective libraries (Ability Matrix UCSM, Biome Triad surface state).",
+  "description": "Combat Dynamics: a playable arena and the hit-to-effect presentation lab for the Collective libraries (Ability Matrix UCSM, Biome Triad surface state).",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",

@@ -25,7 +25,7 @@ export class CameraRig {
 
   _bind(dom) {
     let drag = null;
-    dom.addEventListener('pointerdown', (e) => { if (e.button === 0) { drag = { x: e.clientX, y: e.clientY }; dom.setPointerCapture(e.pointerId); } });
+    dom.addEventListener('pointerdown', (e) => { if (e.button === 0 && !this.follow) { drag = { x: e.clientX, y: e.clientY }; dom.setPointerCapture(e.pointerId); } });
     dom.addEventListener('pointermove', (e) => {
       if (!drag) return;
       this.goal.yaw -= (e.clientX - drag.x) * 0.006;
@@ -34,7 +34,7 @@ export class CameraRig {
       this.userMoved = true;
     });
     dom.addEventListener('pointerup', () => { drag = null; });
-    dom.addEventListener('wheel', (e) => { this.goal.dist = THREE.MathUtils.clamp(this.goal.dist * (1 + Math.sign(e.deltaY) * 0.08), 1.6, 18); this.userMoved = true; e.preventDefault(); }, { passive: false });
+    dom.addEventListener('wheel', (e) => { if (this.follow) return; this.goal.dist = THREE.MathUtils.clamp(this.goal.dist * (1 + Math.sign(e.deltaY) * 0.08), 1.6, 18); this.userMoved = true; e.preventDefault(); }, { passive: false });
   }
 
   /** Framing presets keyed by the scenario's `frame`. */
@@ -74,7 +74,74 @@ export class CameraRig {
     this.focusOverride = { point: new THREE.Vector3(...point), dist, hold, t: 0 };
   }
 
+  /**
+   * Third-person follow for the arena: an over-the-shoulder boom around the
+   * player, driven by mouse look (`look(dx, dy)`), tightening when aiming.
+   * Shakes, kicks and FOV punches layer on top exactly as in orbit mode.
+   */
+  setFollow(getTarget) {
+    this.follow = getTarget ? { get: getTarget, yaw: this.follow?.yaw ?? Math.PI, pitch: 0.12, dist: 4.4, shoulder: 0.55, pos: null, aim: 0, fov: 0 } : null;
+    this.focusOverride = null;
+  }
+
+  look(dx, dy) {
+    if (!this.follow) return;
+    this.follow.yaw -= dx;
+    this.follow.pitch = THREE.MathUtils.clamp(this.follow.pitch + dy, -0.95, 1.1);
+  }
+
+  /** World aim: camera position and the ray through the crosshair. */
+  aimRay() {
+    const d = new THREE.Vector3(); this.camera.getWorldDirection(d);
+    return { pos: this.camera.position.toArray(), dir: d.toArray() };
+  }
+
+  _updateFollow(dt) {
+    const F = this.follow, g = F.get();
+    const k = 1 - Math.exp(-dt * 14);
+    F.aim += ((g.aim ? 1 : 0) - F.aim) * Math.min(1, dt * 10);
+    const dist = THREE.MathUtils.lerp(g.dist ?? 4.4, 2.1, F.aim) * (g.zoom ?? 1);
+    const shoulder = THREE.MathUtils.lerp(0.62, 0.72, F.aim);
+    const focus = new THREE.Vector3(...g.pos).add(new THREE.Vector3(0, THREE.MathUtils.lerp(1.55, 1.62, F.aim), 0));
+    if (!F.focus) F.focus = focus.clone();
+    F.focus.lerp(focus, Math.min(1, dt * 18));
+    const cp = Math.cos(F.pitch), back = new THREE.Vector3(Math.sin(F.yaw) * cp, Math.sin(F.pitch), Math.cos(F.yaw) * cp);
+    const right = new THREE.Vector3(Math.cos(F.yaw), 0, -Math.sin(F.yaw));
+    const want = F.focus.clone().addScaledVector(back, dist).addScaledVector(right, shoulder);
+    want.y = Math.max(0.35, want.y);
+    if (!F.pos) F.pos = want.clone();
+    F.pos.lerp(want, k);
+    const w0 = 22;
+    this.kickV.addScaledVector(this.kick, -w0 * w0 * dt).multiplyScalar(Math.exp(-2 * w0 * dt * 0.5));
+    this.kick.addScaledVector(this.kickV, dt);
+    const off = new THREE.Vector3(); let roll = 0;
+    this.shakes = this.shakes.filter((s) => (s.t += dt) < 1.2);
+    for (const s of this.shakes) {
+      const e = s.amp * Math.exp(-s.decay * s.t) * 0.7;
+      const osc = Math.sin(s.t * s.freq * Math.PI * 2);
+      off.addScaledVector(s.dir, e * osc).add(new THREE.Vector3(0, e * Math.sin(s.t * s.freq * 1.37 * Math.PI * 2 + 1.3) * 0.6, 0));
+      roll += e * osc * s.roll;
+    }
+    this.camera.position.copy(F.pos).add(off).add(this.kick);
+    const look = F.pos.clone().addScaledVector(back, -10);
+    if (this.focusOverride) {
+      const f = this.focusOverride; f.t += dt;
+      const w = Math.min(1, f.t * 4) * (f.t > f.hold ? Math.max(0, 1 - (f.t - f.hold) * 1.5) : 1);
+      look.lerp(f.point, w * 0.35);
+      if (f.t > f.hold + 0.7) this.focusOverride = null;
+    }
+    this.camera.up.set(0, 1, 0);
+    this.camera.lookAt(look.addScaledVector(off, 0.4));
+    this.camera.rotateZ(roll + (g.roll ?? 0));
+    this.fovPunch *= Math.exp(-dt * 7);
+    F.fov += ((g.fov ?? 0) - F.fov) * Math.min(1, dt * 8);
+    this.camera.fov = THREE.MathUtils.lerp(62, 44, F.aim) + F.fov + this.fovPunch;
+    this.camera.updateProjectionMatrix();
+    this.target.copy(F.focus);
+  }
+
   update(dt) {
+    if (this.follow) return this._updateFollow(dt);
     const k = 1 - Math.exp(-dt * 4);
     let tgt = this.goalTarget, dist = this.goal.dist;
     if (this.focusOverride) {
